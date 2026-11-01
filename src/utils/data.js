@@ -61,6 +61,16 @@ const projectsData = [
   },
   {
     id: nanoid(),
+    title: "Work it out!",
+    imageUrl: "./assets/work-it-out.png",
+    description:
+      "A simple workout application for managing and following exercise routines.",
+    skills: ["css", "javascript", "nodejs", "nginx"],
+    gitHubUrl: "https://github.com/franciscovenes/work-it-out",
+    url: "https://work-it-out.franciscovenes.com",
+  },
+  {
+    id: nanoid(),
     title: "Rincón del Pancho",
     imageUrl: "./assets/rincon-del-pancho.jpg",
     description:
