@@ -8,10 +8,10 @@ export default function Projects() {
 
   return (
     <div id="projects" className="projects--container">
-      <h1 className="section--title">Projects</h1>
+      <h2 className="section--title">Projects</h2>
       <p className="summary">
-        Here you will find a list of my project&apos;s. Your website or app
-        could be the next!
+        Here you will find a list of my projects. Your website or app could be
+        the next!
       </p>
       <div className="projects--list">{projectElements}</div>
     </div>

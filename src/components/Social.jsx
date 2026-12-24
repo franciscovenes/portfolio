@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 export default function Social() {
   return (
     <ul className="social--container">
@@ -7,8 +7,9 @@ export default function Social() {
           href="https://github.com/franciscovenes"
           target="_blank"
           rel="noreferrer"
+          aria-label="GitHub"
         >
-          <FaGithub />
+          <FaGithub aria-hidden="true" />
         </a>
       </li>
       <li>
@@ -16,17 +17,9 @@ export default function Social() {
           href="https://www.linkedin.com/in/francisco-venes-40786313b/"
           target="_blank"
           rel="noreferrer"
+          aria-label="LinkedIn"
         >
-          <FaLinkedin />
-        </a>
-      </li>
-      <li>
-        <a
-          href="https://www.instagram.com/panchovenes/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <FaInstagram />
+          <FaLinkedin aria-hidden="true" />
         </a>
       </li>
     </ul>

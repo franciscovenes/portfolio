@@ -13,7 +13,7 @@ export default defineConfig([
       sourceType: "module",
       globals: {
         ...globals.browser,
-        ...globals.es2020,
+        ...globals.es2021,
       },
     },
     settings: {
@@ -23,7 +23,7 @@ export default defineConfig([
     },
   },
   {
-    ignores: ["dist/**", ".eslintrc.cjs"],
+    ignores: ["dist/**"],
   },
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],
@@ -37,6 +37,7 @@ export default defineConfig([
         "warn",
         { allowConstantExport: true },
       ],
+      "react/prop-types": "off",
     },
   },
 ]);

@@ -5,6 +5,11 @@ footer {
   background-color: v.$primaryColor;
 }
 
+.footer--name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
 .footer--container {
   color: v.$secondaryColor;
   padding: 2em 1em;
