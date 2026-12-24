@@ -5,27 +5,26 @@ const SERVICE_ID = "service_djzm0sd";
 const TEMPLATE_ID = "template_rsf159m";
 const PUBLIC_KEY = "wKopj_zqZaixgto8p";
 
+const EMPTY_CONTACT_STATE = {
+  sender: "",
+  email: "",
+  subject: "",
+  message: "",
+  recipient: "Francisco",
+};
+
 export default function Contact() {
-  const [contact, setContact] = useState({
-    sender: "",
-    email: "",
-    subject: "",
-    message: "",
-    recipient: "Francisco",
-  });
+  const [contact, setContact] = useState(EMPTY_CONTACT_STATE);
 
   const [sendMessage, setSendMessage] = useState(null);
   const [sendStatus, setSendStatus] = useState(false);
 
   function handleChange(e) {
-    const value =
-      e.target.name === "message" || e.target.name === "subject"
-        ? e.target.value
-        : e.target.value.replace(/[^a-z0-9\s@.\u00C0-\u017F]/gi, "");
+    const { name, value } = e.target;
 
     setContact((prevContact) => ({
       ...prevContact,
-      [e.target.name]: value,
+      [name]: value,
     }));
   }
 
@@ -37,13 +36,7 @@ export default function Contact() {
         publicKey: PUBLIC_KEY,
       });
       setSendMessage("Message sent successfully :)");
-      setContact({
-        sender: "",
-        email: "",
-        subject: "",
-        message: "",
-        recipient: "Francisco",
-      });
+      setContact(EMPTY_CONTACT_STATE);
     } catch (error) {
       console.error("EmailJS error:", error.status, error.text);
       setSendMessage(
@@ -55,9 +48,9 @@ export default function Contact() {
   }
   return (
     <div id="contact" className="contact--container">
-      <h1 className="section--title">Contact</h1>
+      <h2 className="section--title">Contact</h2>
       <p className="summary">
-        Feel free to contact me. I will get back at you as soon as possible 😊
+        Feel free to contact me. I will get back to you as soon as possible 😊
       </p>
       <form onSubmit={submitMessage}>
         <label htmlFor="contact--form--name">Name: </label>
@@ -91,7 +84,7 @@ export default function Contact() {
         <label htmlFor="contact--form--message">Message:</label>
         <textarea
           id="contact--form--message"
-          placeholder="Enter you message..."
+          placeholder="Enter your message..."
           onChange={handleChange}
           value={contact.message}
           name="message"

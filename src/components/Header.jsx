@@ -12,49 +12,62 @@ export default function Header() {
   return (
     <header className="header--container">
       <a href="/" className="header--logo">
-        <img src="./assets/icon.svg" alt="logo" />
-        <h1>Francisco Venes</h1>
+        <img src="./assets/icon.svg" alt="" />
+        <p className="header--title">Francisco Venes</p>
       </a>
 
-      <AiOutlineClose
+      <button
         onClick={handleMobileBtn}
+        aria-label="Close menu"
+        aria-expanded={mobileMenu}
         className={`header--nav--exit-btn ${
           mobileMenu ? "" : "header--nav--hide-btn"
         }`}
-      />
+      >
+        <AiOutlineClose aria-hidden="true" />
+      </button>
 
-      <FiMenu
+      <button
         onClick={handleMobileBtn}
+        aria-label="Open menu"
+        aria-expanded={mobileMenu}
         className={`header--nav--open-btn ${
           !mobileMenu ? "" : "header--nav--hide-btn"
         }`}
-      />
+      >
+        <FiMenu aria-hidden="true" />
+      </button>
 
-      <ul className={mobileMenu ? "header--nav--mobile" : ""}>
-        <li>
-          <a onClick={mobileMenu ? handleMobileBtn : undefined} href="#hero">
-            Home
-          </a>
-        </li>
-        <li>
-          <a onClick={mobileMenu ? handleMobileBtn : undefined} href="#about">
-            About
-          </a>
-        </li>
-        <li>
-          <a
-            onClick={mobileMenu ? handleMobileBtn : undefined}
-            href="#projects"
-          >
-            Projects
-          </a>
-        </li>
-        <li>
-          <a onClick={mobileMenu ? handleMobileBtn : undefined} href="#contact">
-            Contact
-          </a>
-        </li>
-      </ul>
+      <nav>
+        <ul className={mobileMenu ? "header--nav--mobile" : ""}>
+          <li>
+            <a onClick={mobileMenu ? handleMobileBtn : undefined} href="#hero">
+              Home
+            </a>
+          </li>
+          <li>
+            <a onClick={mobileMenu ? handleMobileBtn : undefined} href="#about">
+              About
+            </a>
+          </li>
+          <li>
+            <a
+              onClick={mobileMenu ? handleMobileBtn : undefined}
+              href="#projects"
+            >
+              Projects
+            </a>
+          </li>
+          <li>
+            <a
+              onClick={mobileMenu ? handleMobileBtn : undefined}
+              href="#contact"
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
     </header>
   );
 }
