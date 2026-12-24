@@ -5,21 +5,22 @@ export default function About() {
       <div className="about--details">
         <div className="summary">
           <p>
-            Full-stack web developer with a PhD in Sociology and a background in
-            Biomedical Engineering and Development Economics. I build and deploy
-            web projects for community organisations, from the interface to the
-            database and self-managed Debian servers.
+            I'm a full-stack web developer with a PhD in Sociology and a
+            background in Biomedical Engineering and Development Economics. I
+            build and deploy web projects for community organisations, from the
+            interface to the database and the self-managed Debian servers they
+            run on.
           </p>
           <p>
-            Experienced in React, Next.js, Node.js, PostgreSQL and the Strapi
-            headless CMS. Trained to work independently on long projects,
-            analyse data and communicate with non-technical stakeholders. Works
-            in Portuguese, Spanish, English and Italian.
+            I work with React, Next.js, Node.js, PostgreSQL and the Strapi
+            headless CMS. My research years taught me to work independently on
+            long projects, analyse data and communicate with non-technical
+            stakeholders. I work in Portuguese, Spanish, English and Italian.
           </p>
           <p>
-            I&apos;m open to job opportunities where I can contribute, learn and
-            grow. If you have a good opportunity that matches my skills and
-            experience then don&apos;t hesitate to contact me.
+            I'm open to job opportunities where I can contribute, learn and
+            grow. If you have one that matches my skills and experience, don't
+            hesitate to contact me.
           </p>
         </div>
 
