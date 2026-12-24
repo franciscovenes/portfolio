@@ -5,7 +5,7 @@ export default function About() {
       <div className="about--details">
         <div className="summary">
           <p>
-            I'm a full-stack web developer with a PhD in Sociology and a
+            I&apos;m a full-stack web developer with a PhD in Sociology and a
             background in Biomedical Engineering and Development Economics. I
             build and deploy web projects for community organisations, from the
             interface to the database and the self-managed Debian servers they
@@ -18,9 +18,9 @@ export default function About() {
             stakeholders. I work in Portuguese, Spanish, English and Italian.
           </p>
           <p>
-            I'm open to job opportunities where I can contribute, learn and
-            grow. If you have one that matches my skills and experience, don't
-            hesitate to contact me.
+            I&apos;m open to job opportunities where I can contribute, learn and
+            grow. If you have one that matches my skills and experience,
+            don&apos;t hesitate to contact me.
           </p>
         </div>
 
