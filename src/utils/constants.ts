@@ -1,3 +1,4 @@
+import type { IconType } from "react-icons";
 import { FaHtml5, FaCss3, FaJs, FaReact, FaSass } from "react-icons/fa";
 
 import {
@@ -23,4 +24,13 @@ export const SKILLS_TO_TITLES = {
   supabase: { title: "Supabase", icon: SiSupabase },
   strapi: { title: "Strapi", icon: SiStrapi },
   nginx: { title: "nginx", icon: SiNginx },
-};
+} as const satisfies Record<
+  string,
+  {
+    title: string;
+    icon: IconType;
+  }
+>;
+
+type SkillsToTitles = typeof SKILLS_TO_TITLES;
+export type Skill = keyof SkillsToTitles;

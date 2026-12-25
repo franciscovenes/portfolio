@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import emailjs from "@emailjs/browser";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -18,10 +18,12 @@ const EMAIL_JS_CONFIG_READY = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 export default function Contact() {
   const [contact, setContact] = useState(EMPTY_CONTACT_STATE);
 
-  const [sendMessage, setSendMessage] = useState(null);
+  const [sendMessage, setSendMessage] = useState<string | null>(null);
   const [sendStatus, setSendStatus] = useState(false);
 
-  function handleChange(e) {
+  function handleChange(
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) {
     setSendMessage(null);
     const { name, value } = e.target;
 
@@ -31,10 +33,14 @@ export default function Contact() {
     }));
   }
 
-  async function submitMessage(e) {
+  async function submitMessage(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const honey = e.currentTarget.elements.website;
-    if (honey.value) {
+
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) return;
+
+    const honey = e.currentTarget.elements.namedItem("website");
+
+    if (honey instanceof HTMLInputElement && honey.value) {
       setSendMessage("Message sent successfully :)");
       setContact(EMPTY_CONTACT_STATE);
       honey.value = "";
@@ -55,7 +61,8 @@ export default function Contact() {
       setSendMessage("Message sent successfully :)");
       setContact(EMPTY_CONTACT_STATE);
     } catch (error) {
-      import.meta.env.DEV && console.error(error);
+      if (import.meta.env.DEV) console.error(error);
+
       setSendMessage(
         "There was an error and your message could not be sent :( You can reach me at francisco.venes@gmail.com instead.",
       );
